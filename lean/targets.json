@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115012-FB65-HannaA382319LambertCubeModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that a pair $A,B$ satisfying the generating equations exists. For every such pair and every nonnegative integer $n$, show that $b(n)$ and $a(3n)$ are integers and that $b(n)\\equiv a(3n)\\pmod{3}$.",
+          "title": "Hanna’s A382319 conjecture modulo three",
+          "value": "The mod-$3$ reduction of the coefficient at degree $3n$ of one implicitly defined series is determined by the coefficient at degree $n$ of the other."
+        },
+        "zh": {
+          "statement": "证明存在一对满足生成函数方程的 $A,B$。对每一对这样的解和每个自然数 $n\\ge 0$，证明 $b(n)$ 和 $a(3n)$ 都是整数，且 $b(n)\\equiv a(3n)\\pmod{3}$。",
+          "title": "Hanna 的 A382319 模 3 同余猜想",
+          "value": "该同余将一条隐式定义的级数在 $3n$ 次的系数模 $3$ 值，与另一条级数在 $n$ 次的系数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A382319, COMMENTS, second line, unpaginated. The generating equations are in FORMULA (1)–(2) and in A382318, FORMULA (1).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A382319. The TrureTuring theorem HannaLambertCubeModThreeConverse.result proves it for all indices and all pairs satisfying the generating equations, and constructs a pair.",
+        "revision": "0596e851879ab46e2908e3b024365a3b93acaaa5",
+        "sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084"
+      },
+      "state": "preparing",
+      "target_digest": "fd02b7443c6546706895f7a0ad060a3d8f672c5d2e935cd9deee0dce98da0270"
+    }
+  }
 }
