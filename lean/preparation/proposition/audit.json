@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both entries start their series at exponent one, so degree zero is included by extending the coefficient sequences with zero.",
+      "clause": "series-and-indexing",
+      "conclusion": "The target uses a at degree 3*n and b at degree n, with integer witnesses for those rational coefficient values.",
+      "definitions": "A and a are the A382318 series and coefficients, and B and b are A382319. The operator coeff extracts the stated degree.",
+      "dependencies": "The frozen rational PowerSeries type, its constantCoeff and coeff functions, and the two local predicates implement the manuscript notation.",
+      "hypotheses": "Both equation predicates impose constantCoeff = 0, which is exactly membership in x times the rational formal series ring.",
+      "nonvacuity": "The existence conjunct requires an actual pair obeying both equations. Quantifying over every pair cannot replace that obligation.",
+      "quantifiers": "All series in both conjuncts are rational formal power series, and the coefficient index n ranges over all naturals.",
+      "scope_and_credit": "The two OEIS entries use their own A(x) and a(n). The manuscript renames them in a shared notation without reassigning source credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the Lambert sum and X both have zero coefficient, consistent with the explicit zero constant condition.",
+      "clause": "a382318-equation",
+      "conclusion": "The local predicate equates A with X plus the cube of hannaA382319LambertSum A, matching the entire right-hand side.",
+      "definitions": "The cube applies to the full Lambert sum of A. The separate X term is the degree-one monomial with coefficient one.",
+      "dependencies": "This clause uses the local positive-divisor Lambert sum and rational formal series multiplication to form the third power.",
+      "hypotheses": "A is a formal power series over the rationals with zero constant coefficient, as required by its source expansion.",
+      "nonvacuity": "A382318 is required together with A382319 in the existence conjunct, so the equation is not merely a hypothetical premise.",
+      "quantifiers": "The equation is required of the existential A and of every universally quantified A to which the conclusion applies.",
+      "scope_and_credit": "The defining equation is from Hanna’s A382318 FORMULA (1). Its cube placement differs from the companion A382319 equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X gives the fraction zero constant coefficient, and L(B cubed) has zero constant coefficient by construction.",
+      "clause": "a382319-equation",
+      "conclusion": "The predicate uses L(B cubed) rather than cubing L(B). Termwise substitution identifies this with the sum of B(x^k) cubed.",
+      "definitions": "B is the A382319 series, and L takes B cubed as its argument. The other summand is X times the formal inverse of 1−X.",
+      "dependencies": "The predicate uses multiplication and inversion of rational formal power series and the same local Lambert operator as A.",
+      "hypotheses": "The constant coefficient of B vanishes, and 1−X has constant coefficient one, so its formal inverse expresses the given fraction.",
+      "nonvacuity": "Existence requires a B satisfying exactly this predicate together with an A satisfying its own source equation.",
+      "quantifiers": "The equation is required of the existential B and of every B in an arbitrary pair considered by the universal conclusion.",
+      "scope_and_credit": "This is Hanna’s A382319 FORMULA (1) with its generating series renamed B. FORMULA (2) identifies A382318 as the companion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the interval from one to zero is empty, and k=0 never occurs as a summation index or divisor.",
+      "clause": "lambert-sum",
+      "conclusion": "PowerSeries.mk defines the output coefficientwise by the finite divisor expression, so it realizes the formal substitution sum.",
+      "definitions": "Substitution x↦x^k contributes coeff (m/k) F just when k divides m, exactly as in the if branch inside the finite sum.",
+      "dependencies": "The definition uses PowerSeries.mk, Finset.Icc, divisibility on naturals and division by a positive divisor of m.",
+      "hypotheses": "The source sum is read on zero-constant F. The Lean helper is total but is invoked in the target only on A and B cubed under the zero-constant predicates.",
+      "nonvacuity": "The formula is defined for every degree and supplies a coefficient without analytic convergence or a finite truncation hypothesis.",
+      "quantifiers": "Every degree m is natural. The coefficient rule sums over natural k with 1≤k≤m and keeps the terms with k dividing m.",
+      "scope_and_credit": "The divisor rule is the coefficientwise interpretation of the Lambert sums in the two OEIS formulas, using their positive starting indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both OEIS entries expand from exponent one even though the shared COMMENTS congruence explicitly begins at n=0.",
+      "clause": "degree-zero",
+      "conclusion": "The two coefficients tested at n=0 are zero, so integer witnesses u=v=0 give the stated congruence at that boundary.",
+      "definitions": "The zeroth coefficient is the constant coefficient, and the Lambert interval Finset.Icc 1 0 contains no elements.",
+      "dependencies": "Read the quoted B predicate together with the adjacent A predicate, the local Lambert definition and the natural index binder.",
+      "hypotheses": "Both A and B predicates explicitly require the constant coefficient to be zero, and the manuscript explains the empty degree-zero sum.",
+      "nonvacuity": "Degree zero is a named boundary instance for any solution pair. The separate existential clause guarantees at least one such pair.",
+      "quantifiers": "The natural-degree definitions and the universal congruence both include zero, with 3*0 equal to zero.",
+      "scope_and_credit": "Zero at n=0 belongs to A382319 and the first A382318 congruence. The two additional A382318 congruences start at n=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses have zero constant terms, and the existence statement imposes no positive-index restriction on the subsequent congruence.",
+      "clause": "pair-existence",
+      "conclusion": "The first conjunct asserts existence outright. Uniqueness of the pair is not a separate obligation in the frozen target.",
+      "definitions": "The predicates are the two literal generating equations together with their zero constant conditions.",
+      "dependencies": "The frozen first conjunct uses both local predicates, and the fixed Converse.result supplies its first conjunct from the upstream result.",
+      "hypotheses": "There are no outside hypotheses on the existence statement. The generating equations are the properties required of the witnesses.",
+      "nonvacuity": "This conjunct explicitly supplies the nonvacuity missing from an implication over solutions alone.",
+      "quantifiers": "There exists a rational formal series A and a rational formal series B satisfying the two predicates simultaneously.",
+      "scope_and_credit": "The existence obligation makes the generating-series presentation of Hanna’s question explicit. It is separate from the literal COMMENTS quotation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source explicitly uses n greater than or equal to zero. Lean does not require n positive.",
+      "clause": "universal-range",
+      "conclusion": "Each such pair and each natural index must satisfy the bundled coefficient integrality and congruence requirements.",
+      "definitions": "A and B are the same rational series as in the existence conjunct. Nat implements the nonnegative source indices.",
+      "dependencies": "The universal telescope refers to both frozen equation predicates and the natural coefficient index in the next line.",
+      "hypotheses": "The universal conclusion has precisely the A382318 and A382319 equation predicates as premises, including their zero constants.",
+      "nonvacuity": "The existential conjunct provides a solution pair, while the universal conjunct applies to all matching pairs independently of that witness.",
+      "quantifiers": "The target quantifies over every A and B, then over every n in the naturals after both predicate hypotheses.",
+      "scope_and_credit": "A382319 COMMENTS and A382318 COMMENTS first clause use the same nonnegative range with reversed congruence sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the witness integers can both be zero, consistent with the constant coefficients required by the predicates.",
+      "clause": "integer-coefficients",
+      "conclusion": "The witness equalities prove the two displayed coefficient values are integers before the integer congruence is asserted.",
+      "definitions": "The equations identify the rational coefficient of B at n with the image of integer u, and that of A at 3*n with the image of v.",
+      "dependencies": "Lean PowerSeries.coeff yields rational values, with the witnesses coerced to rationals in the equalities and retained as integers for ModEq.",
+      "hypotheses": "Only the generating equations and zero constant terms are assumed. The target does not assume integrality of the coefficients.",
+      "nonvacuity": "The integrality conjunction is a genuine consequence for each solution pair and is paired with explicit solution existence.",
+      "quantifiers": "For each qualifying pair and index n, integer witnesses u and v may depend on that pair and n.",
+      "scope_and_credit": "The explicit integer witnesses formalize the OEIS congruence in an integer-sequence setting and do not assert integrality of every coefficient of A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both sides are zero, and no size cutoff or positive lower bound is inserted for the shared congruence.",
+      "clause": "mod-three-congruence",
+      "conclusion": "The target proves the congruence positively with the A382319 value first and the A382318 value at degree 3*n second.",
+      "definitions": "Int.ModEq expresses congruence of the two integers modulo 3. The witness for B at n is the left operand.",
+      "dependencies": "The fixed Converse.result preserves existence and uses integer congruence symmetry on the first congruence of HannaLambertCubeModThree.result.",
+      "hypotheses": "The universal hypotheses are exactly the two generating equations with zero constant coefficients, and no residue-class premise is imposed.",
+      "nonvacuity": "Pair existence and coefficient integrality are explicit target obligations, so neither the domain nor integer interpretation is left vacuous.",
+      "quantifiers": "For all qualifying pairs and all natural n the congruence joins the same two witnesses produced by the coefficient equalities.",
+      "scope_and_credit": "Hanna’s A382319 question is the source. A382318’s first clause is equivalent by symmetry, and its other two clauses are outside this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae31424bff24ce18f5124c195233c1a9eb38b2b3ecfc0263377e6ae00479f219",
+  "repository": "lean4human/L4H-20261210-115012-FB65-HannaA382319LambertCubeModThree",
+  "reviewer_operation": "site-review-8IwW0G91YTYcRmGa62exh5zkaBOTM3wTvhv6mAP_H40",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the archived A382319 COMMENTS and FORMULA (1)–(2), A382318 COMMENTS, OFFSET and FORMULA (1), the frozen README and the frozen Target. The complete selected source congruence, both generating equations, the Lambert definition, the n=0 boundary, and the explicit existence and integrality obligations are covered. The first A382318 congruence repeats the same claim by symmetry. Its two additional congruences have their own range n≥1 and are outside this target.",
+  "source_digest": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084",
+  "target_id": "proposition"
+}
