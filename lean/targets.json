@@ -24,6 +24,30 @@
           "value": "该同余将一条隐式定义的级数在 $3n$ 次的系数模 $3$ 值，与另一条级数在 $n$ 次的系数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=0 the positive-divisor interval is empty, and at n=0 both compared coefficients are zero. No positive lower bound on n is imposed for the shared congruence.",
+        "correspondence": {
+          "conclusion": "The target asserts pair existence and, for every qualifying pair and every natural n, gives integer witnesses for b(n) and a(3n) and their congruence modulo 3 in A382319 order.",
+          "correspondence": "The frozen manuscript names the OEIS series in the same order as the local predicates. Lean coeff, the positive-divisor sum, Nat, and Int.ModEq express the displayed operations and ranges.",
+          "definitions": "A and B name the A382318 and A382319 generating functions, respectively. Lambert substitution gives a finite positive-divisor coefficient sum. A382318 cubes the sum and A382319 sums the cubes.",
+          "hypotheses": "The conditional part takes every pair of zero-constant rational formal power series satisfying the respective defining equations in the two entries.",
+          "reviewer": "site-review-8IwW0G91YTYcRmGa62exh5zkaBOTM3wTvhv6mAP_H40",
+          "scope": "The scope is the shared congruence in A382319 COMMENTS and A382318 COMMENTS first clause. The A382318 zero-residue clauses, asymptotic, and archive’s prime-exponent extension are separate.",
+          "source_statement": "The archived A382319 COMMENTS line 202 asks whether the coefficient at n is congruent modulo three to A382318 at 3n for every n≥0."
+        },
+        "dependencies": "Target uses Mathlib rational formal power series and integer congruence. The separately supplied Solution cites the pinned Converse.result after unfolding its claim and the matching definitions.",
+        "domains": "Series are formal over the rationals with zero constant coefficients. The coefficients compared by congruence have explicit integer witnesses, and n, m and the Lambert-sum index are natural.",
+        "evidence": {
+          "audit_sha256": "ee2c43df5a4b20246c307fd6c8c31c7230c484912cc3dbb0033d2bff91f89451",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae31424bff24ce18f5124c195233c1a9eb38b2b3ecfc0263377e6ae00479f219"
+        },
+        "nonvacuity": "The first conjunct requires a pair satisfying both literal equations to exist, independently of the universal conditional congruence.",
+        "preparer": "site-publication-0596e851879ab46e2908e3b024365a3b93acaaa5",
+        "reviewer": "site-review-8IwW0G91YTYcRmGa62exh5zkaBOTM3wTvhv6mAP_H40",
+        "source_sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084",
+        "target_digest": "fd02b7443c6546706895f7a0ad060a3d8f672c5d2e935cd9deee0dce98da0270"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0596e851879ab46e2908e3b024365a3b93acaaa5",
         "sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd02b7443c6546706895f7a0ad060a3d8f672c5d2e935cd9deee0dce98da0270"
     }
   }
