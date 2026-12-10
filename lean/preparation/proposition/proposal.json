@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x),B(x)\\in x\\mathbb{Q}[[x]]$ be the series for OEIS A382318 and A382319, with $a(n)=[x^n]A(x)$ and $b(n)=[x^n]B(x)$.",
+      "id": "series-and-indexing",
+      "lean_fragment": "∀ n : ℕ, ∃ u v : ℤ, coeff n B = u ∧ coeff (3 * n) A = v ∧ u ≡ v [ZMOD 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(x)=x+L(A)(x)^3$",
+      "id": "a382318-equation",
+      "lean_fragment": "constantCoeff A = 0 ∧ A = X + hannaA382319LambertSum A ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B(x)=\\frac{x}{1-x}+L(B^3)(x)$",
+      "id": "a382319-equation",
+      "lean_fragment": "constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382319LambertSum (B ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $F\\in x\\mathbb{Q}[[x]]$, its Lambert sum $L(F)(x)=\\sum_{k\\ge 1}F(x^k)$ is defined coefficientwise by $[x^m]L(F)(x)=\\sum_{\\substack{1\\le k\\le m\\\\ k\\mid m}}[x^{m/k}]F(x)$.",
+      "id": "lambert-sum",
+      "lean_fragment": "mk fun m => ∑ k ∈ Finset.Icc 1 m, if k ∣ m then coeff (m / k) F else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum is empty at $m=0$, so $a(0)=b(0)=0$ by the chosen zero-constant series.",
+      "id": "degree-zero",
+      "lean_fragment": "constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382319LambertSum (B ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a pair $A,B$ satisfying the generating equations exists.",
+      "id": "pair-existence",
+      "lean_fragment": "(∃ A B : PowerSeries ℚ, hannaA382319IsA382318 A ∧ hannaA382319IsA382319 B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair and every nonnegative integer $n$,",
+      "id": "universal-range",
+      "lean_fragment": "∀ A B : PowerSeries ℚ, hannaA382319IsA382318 A → hannaA382319IsA382319 B →\n      ∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "show that $b(n)$ and $a(3n)$ are integers",
+      "id": "integer-coefficients",
+      "lean_fragment": "∃ u v : ℤ, coeff n B = u ∧ coeff (3 * n) A = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that $b(n)\\equiv a(3n)\\pmod{3}$.",
+      "id": "mod-three-congruence",
+      "lean_fragment": "coeff n B = u ∧ coeff (3 * n) A = v ∧ u ≡ v [ZMOD 3]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0596e851879ab46e2908e3b024365a3b93acaaa5",
+  "reading": {
+    "en": {
+      "contribution": "The target states the generating equations coefficientwise, requires a solution pair to exist, and proves the integer congruence for every such pair at all nonnegative indices.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A382319 and its equivalent appearance in A382318. The dated AUTHOR entries refer to the entries themselves. TrureTuring supplies the separately cited formal proof.",
+      "motivation": "Hanna compares coefficients of two implicitly defined OEIS generating series at degrees n and 3n modulo three.",
+      "statement": "Prove that a pair $A,B$ satisfying the generating equations exists. For every such pair and every nonnegative integer $n$, show that $b(n)$ and $a(3n)$ are integers and that $b(n)\\equiv a(3n)\\pmod{3}$.",
+      "title": "Hanna’s A382319 conjecture modulo three"
+    },
+    "zh": {
+      "contribution": "目标按系数表述兰伯特和，要求一对满足方程的级数存在，并对任意这样的配对和非负下标给出整数系数及其模 3 同余。",
+      "credit": "猜想归于 Paul D. Hanna，见 OEIS A382319 及 A382318 的等价表述。AUTHOR 栏日期为条目署名日期。形式化证明另引 TrureTuring。",
+      "motivation": "Hanna 的猜想比较两条由生成函数方程定义的 OEIS 数列在 n 和 3n 下标处的模 3 余数。",
+      "statement": "证明存在一对满足生成函数方程的 $A,B$。对每一对这样的解和每个自然数 $n\\ge 0$，证明 $b(n)$ 和 $a(3n)$ 都是整数，且 $b(n)\\equiv a(3n)\\pmod{3}$。",
+      "title": "Hanna 的 A382319 模 3 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115012-FB65-HannaA382319LambertCubeModThree",
+  "review_scope": {
+    "boundary_cases": "At m=0 the positive-divisor interval is empty, and at n=0 both compared coefficients are zero. No positive lower bound on n is imposed for the shared congruence.",
+    "correspondence": {
+      "conclusion": "The target asserts pair existence and, for every qualifying pair and every natural n, gives integer witnesses for b(n) and a(3n) and their congruence modulo 3 in A382319 order.",
+      "correspondence": "The frozen manuscript names the OEIS series in the same order as the local predicates. Lean coeff, the positive-divisor sum, Nat, and Int.ModEq express the displayed operations and ranges.",
+      "definitions": "A and B name the A382318 and A382319 generating functions, respectively. Lambert substitution gives a finite positive-divisor coefficient sum. A382318 cubes the sum and A382319 sums the cubes.",
+      "hypotheses": "The conditional part takes every pair of zero-constant rational formal power series satisfying the respective defining equations in the two entries.",
+      "reviewer": "site-review-8IwW0G91YTYcRmGa62exh5zkaBOTM3wTvhv6mAP_H40",
+      "scope": "The scope is the shared congruence in A382319 COMMENTS and A382318 COMMENTS first clause. The A382318 zero-residue clauses, asymptotic, and archive’s prime-exponent extension are separate.",
+      "source_statement": "The archived A382319 COMMENTS line 202 asks whether the coefficient at n is congruent modulo three to A382318 at 3n for every n≥0."
+    },
+    "dependencies": "Target uses Mathlib rational formal power series and integer congruence. The separately supplied Solution cites the pinned Converse.result after unfolding its claim and the matching definitions.",
+    "domains": "Series are formal over the rationals with zero constant coefficients. The coefficients compared by congruence have explicit integer witnesses, and n, m and the Lambert-sum index are natural.",
+    "nonvacuity": "The first conjunct requires a pair satisfying both literal equations to exist, independently of the universal conditional congruence.",
+    "preparer": "site-publication-0596e851879ab46e2908e3b024365a3b93acaaa5",
+    "reviewer": "site-review-8IwW0G91YTYcRmGa62exh5zkaBOTM3wTvhv6mAP_H40",
+    "source_sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084",
+    "target_digest": "fd02b7443c6546706895f7a0ad060a3d8f672c5d2e935cd9deee0dce98da0270"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A382319, COMMENTS, second line, unpaginated. The generating equations are in FORMULA (1)–(2) and in A382318, FORMULA (1).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A382319. The TrureTuring theorem HannaLambertCubeModThreeConverse.result proves it for all indices and all pairs satisfying the generating equations, and constructs a pair.",
+    "revision": "0596e851879ab46e2908e3b024365a3b93acaaa5",
+    "sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084"
+  },
+  "source_digest": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084",
+  "sources": {
+    "README.md": {
+      "sha256": "ed0ef757d1314d642959beaf5a835d08b331245fe011a6430dedd876a2e1a084"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- The coefficientwise Lambert sum over positive divisors. -/\nnoncomputable def hannaA382319LambertSum (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun m => ∑ k ∈ Finset.Icc 1 m, if k ∣ m then coeff (m / k) F else 0\n\n/-- The generating equation for OEIS A382318. -/\ndef hannaA382319IsA382318 (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ A = X + hannaA382319LambertSum A ^ 3\n\n/-- The generating equation for OEIS A382319. -/\ndef hannaA382319IsA382319 (B : PowerSeries ℚ) : Prop :=\n  constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382319LambertSum (B ^ 3)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A B : PowerSeries ℚ, hannaA382319IsA382318 A ∧ hannaA382319IsA382319 B) ∧\n    ∀ A B : PowerSeries ℚ, hannaA382319IsA382318 A → hannaA382319IsA382319 B →\n      ∀ n : ℕ, ∃ u v : ℤ, coeff n B = u ∧ coeff (3 * n) A = v ∧ u ≡ v [ZMOD 3]\n",
+    "state": "preparing",
+    "target_digest": "fd02b7443c6546706895f7a0ad060a3d8f672c5d2e935cd9deee0dce98da0270"
+  },
+  "target_id": "proposition"
+}
